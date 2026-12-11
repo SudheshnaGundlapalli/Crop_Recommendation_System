@@ -53,18 +53,18 @@ Crop_Recommendation_System/
 
 ## 7. Installation and Execution
 
-Step 1: Clone the repository
-git clone https://github.com/Sudheshna955/Crop_Recommendation_System.git
-Step 2: Open the project folder
-cd Crop_Recommendation_System
-Step 3: Create a virtual environment
-python3 -m venv venv
-Step 4: Activate the environment
-source venv/bin/activate
-Step 5: Install dependencies
-pip install -r requirements.txt
-Step 6: Run the application
-streamlit run app.py
+- Step 1: Clone the repository
+-  git clone https://github.com/Sudheshna955/Crop_Recommendation_System.git
+- Step 2: Open the project folder
+-  cd Crop_Recommendation_System
+- Step 3: Create a virtual environment
+-  python3 -m venv venv
+- Step 4: Activate the environment
+-  source venv/bin/activate
+- Step 5: Install dependencies
+-   pip install -r requirements.txt
+- Step 6: Run the application
+-  streamlit run app.py
 
 The application will open in your web browser.
 
