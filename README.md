@@ -44,13 +44,12 @@ The application accepts seven input parameters:
 ## 6. Project Structure
 
 Crop_Recommendation_System/
-│
-├── app.py
-├── Crop_recommendation.csv
-├── crop_recommendation.ipynb
-├── model.pkl
-├── requirements.txt
-└── README.md
+- app.py
+- Crop_recommendation.csv
+- crop_recommendation.ipynb
+- model.pkl
+- requirements.txt
+- README.md
 
 ## 7. Installation and Execution
 
