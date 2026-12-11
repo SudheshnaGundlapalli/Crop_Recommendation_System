@@ -10,7 +10,7 @@ The application is developed using Python and Streamlit.
 - To apply Machine Learning classification algorithms.
 - To compare the performance of different algorithms.
 - To develop a simple and user-friendly web application.
-- 
+  
 ## 3. Technologies Used
 - Python
 - Pandas
@@ -28,7 +28,8 @@ Two classification algorithms are used:
 2. Random Forest Classifier
 3. KNN algorithm
 4. Logistic Regression
-Both algorithms are trained and evaluated, and the better-performing model is saved using Pickle for use in the Streamlit application.
+   
+These algorithms are trained and evaluated, and the better-performing model is saved using Pickle for use in the Streamlit application.
 
 ## 5. Input Parameters
 The application accepts seven input parameters:
