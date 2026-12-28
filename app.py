@@ -50,3 +50,4 @@ if st.button("Recommend Crop"):
     st.success(
         f"Recommended Crop: {prediction[0].capitalize()}"
     )
+
