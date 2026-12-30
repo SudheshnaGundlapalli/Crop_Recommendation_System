@@ -1,11 +1,7 @@
 
 import streamlit as st
 import pickle
-import numpy as np
-
-# Load the trained model
-with open("model.pkl", "rb") as file:
-    model = pickle.load(file)
+import pandas as pd
 
 # Page configuration
 st.set_page_config(
@@ -14,40 +10,127 @@ st.set_page_config(
     layout="centered"
 )
 
+# Load trained model
+try:
+    with open("model.pkl", "rb") as file:
+        model = pickle.load(file)
+
+except FileNotFoundError:
+    st.error("Model file not found. Please train the model first.")
+    st.stop()
+
 # Application title
 st.title("🌱 Crop Recommendation System")
 
 st.write(
-    "Enter the soil and environmental details "
-    "to find the most suitable crop."
+    "Find suitable crops for your farmland "
+    "by providing a few simple details."
 )
 
-# Input fields
-N = st.number_input("Nitrogen (N)", min_value=0.0, step=1.0, value=90.0)
+st.info(
+    "Select your location, soil type, growing season "
+    "and water availability to get a crop recommendation."
+)
 
-P = st.number_input("Phosphorus (P)", min_value=0.0, step=1.0, value=42.0)
+# Farmer input section
+st.subheader("Enter Your Farm Details")
 
-K = st.number_input("Potassium (K)", min_value=0.0, step=1.0, value=43.0)
+with st.form("crop_recommendation_form"):
 
-temperature = st.number_input("Temperature (°C)", step=0.1, value=25.0)
+    # Location
+    st.markdown("### 📍 Location")
 
-humidity = st.number_input("Humidity (%)", min_value=0.0, max_value=100.0, step=0.1, value=80.0)
+    location = st.selectbox(
+        "Select your State",
+        [
+            "Andhra Pradesh",
+            "Telangana",
+            "Karnataka",
+            "Tamil Nadu",
+            "Maharashtra",
+            "Uttar Pradesh",
+            "Punjab",
+            "Rajasthan",
+            "Madhya Pradesh",
+            "Odisha"
+        ]
+    )
 
-ph = st.number_input("Soil pH", min_value=0.0, max_value=14.0, step=0.1, value=6.5)
+    # Soil information
+    st.markdown("### 🌱 Soil Information")
 
-rainfall = st.number_input("Rainfall (mm)", min_value=0.0, step=1.0, value=200.0)
+    soil_type = st.selectbox(
+        "Select your Soil Type",
+        [
+            "Red Soil",
+            "Black Soil",
+            "Alluvial Soil",
+            "Sandy Soil",
+            "Laterite Soil"
+        ]
+    )
 
-# Prediction button
-if st.button("Recommend Crop"):
+    # Season information
+    st.markdown("### 🌦️ Growing Season")
 
-    input_data = np.array([[
-        N, P, K, temperature,
-        humidity, ph, rainfall
-    ]])
+    season = st.selectbox(
+        "Select the Growing Season",
+        [
+            "Kharif",
+            "Rabi",
+            "Zaid"
+        ]
+    )
+
+    # Water availability
+    st.markdown("### 💧 Water Availability")
+
+    water_availability = st.selectbox(
+        "Select Water Availability",
+        [
+            "Rain-fed",
+            "Borewell",
+            "Canal",
+            "Limited"
+        ]
+    )
+
+    # Prediction button
+    submitted = st.form_submit_button(
+        "🌾 Recommend Suitable Crop",
+        use_container_width=True
+    )
+
+# Crop prediction
+if submitted:
+
+    input_data = pd.DataFrame(
+        [[
+            location,
+            soil_type,
+            season,
+            water_availability
+        ]],
+        columns=[
+            "location",
+            "soil_type",
+            "season",
+            "water_availability"
+        ]
+    )
 
     prediction = model.predict(input_data)
 
     st.success(
-        f"Recommended Crop: {prediction[0].capitalize()}"
+        f"Recommended Crop: {prediction[0]}"
     )
 
+    st.write(
+        "This prediction is based on the details "
+        "provided by you."
+    )
+
+    st.caption(
+        "Please verify crop suitability with your "
+        "local agricultural officer before cultivation."
+    )
