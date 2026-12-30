@@ -76,9 +76,10 @@ with st.form("crop_recommendation_form"):
     season = st.selectbox(
         "Select the Growing Season",
         [
-            "Kharif",
-            "Rabi",
-            "Zaid"
+            "mansooon",
+            "winter",
+            "summer"
+            "autumn"
         ]
     )
 
